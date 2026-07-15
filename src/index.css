@@ -1,0 +1,297 @@
+@import "tailwindcss";
+
+@theme {
+  --breakpoint-laptop: 65rem; /* 1200px */
+  --breakpoint-tab: 60rem; /*960px*/
+}
+
+.ticker {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: #000;
+    padding: 30px 0;
+}
+
+/* Nice fade on both sides */
+
+.ticker::before,
+.ticker::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 120px;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.ticker::before {
+    left: 0;
+    background: linear-gradient(
+        to right,
+        #000,
+        rgba(0,0,0,0)
+    );
+}
+
+.ticker::after {
+    right: 0;
+    background: linear-gradient(
+        to left,
+        #000,
+        rgba(0,0,0,0)
+    );
+}
+
+.ticker-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    gap: 100px;
+    animation: ticker 20s linear infinite;
+}
+
+.ticker:hover .ticker-track {
+    animation-play-state: paused;
+}
+
+.ticker-item {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ticker-item img {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+@keyframes ticker {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.gradient-border {
+    position: relative;
+}
+
+.gradient-border::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    padding: 1px;
+
+    border-radius: inherit;
+
+    background: linear-gradient(
+        93.63deg,
+        #21C97D 0.32%,
+        #3A004D 44.47%,
+        #21C97D 98%
+    );
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+
+    pointer-events: none;
+}
+
+.buy-hero-video {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 24px;
+}
+
+@media (min-width: 1024px) {
+    .buy-hero-video {
+        border-radius: 0;
+        clip-path: path("M0 20C0 8.9543 8.95431 0 20 0H1380C1391.05 0 1400 8.95431 1400 20V809C1400 820.046 1391.05 829 1380 829H723.472C719.544 829 715.702 827.843 712.427 825.674L586.473 742.24C583.198 740.07 579.357 738.913 575.428 738.913H20C8.95433 738.913 0 729.959 0 718.913V20Z");
+    }
+}
+/* ===========================================
+   Mission & Vision Dot Animation
+=========================================== */
+
+.mission-dot-inner {
+    animation: missionPulse 2s ease-in-out infinite;
+}
+
+@keyframes missionPulse {
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+        box-shadow: 0 0 0 rgba(33, 201, 125, 0);
+    }
+    50% {
+        transform: scale(1.6);
+        opacity: .75;
+        box-shadow: 0 0 14px rgba(33, 201, 125, .7);
+    }
+}
+
+/* ===========================================
+   Stats Card
+=========================================== */
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease;
+}
+
+.stat-card::after {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    border-radius: inherit;
+    
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .45s ease;
+    z-index: 0;
+}
+
+.stat-card:hover::after {
+    transform: scaleX(1);
+}
+
+.stat-card:hover {
+    transform: translateY(-6px);
+    box-shadow:
+        0 15px 35px rgba(33,201,125,.25);
+}
+
+.stat-card > * {
+    position: relative;
+    z-index: 2;
+}
+
+.feature-card {
+    position: relative;
+    transition: transform 0.45s ease;
+    will-change: transform;
+    cursor: pointer;
+}
+
+.feature-card:hover {
+    transform: translateX(120px);
+}
+
+
+body {
+  background: #000;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("./assets/fonts/PlusJakartaSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("./assets/fonts/PlusJakartaSans-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("./assets/fonts/PlusJakartaSans-Regular.ttf");
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans Medium";
+  src: url("./assets/fonts/PlusJakartaSans-Medium.ttf");
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans SemiBold";
+  src: url("./assets/fonts/PlusJakartaSans-SemiBold.ttf");
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans Bold";
+  src: url("./assets/fonts/PlusJakartaSans-Bold.ttf");
+}
+
+body{
+    margin:0;
+    padding:0;
+    background:#000;
+}
+.gradient-border {
+  background: linear-gradient(
+    93.63deg,
+    #21c97d 0.32%,
+    #3a004d 44.47%,
+    #21c97d 98%
+  );
+  padding: 1px;
+  border-radius: 8px;
+}
+.gradient-card {
+  padding: 1px;
+  border-radius: 16px;
+  background: linear-gradient(
+    93.63deg,
+    #21c97d 0.32%,
+    #3a004d 44.47%,
+    #21c97d 98%
+  );
+}
+
+.gradient-card-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  background: linear-gradient(
+    180deg,
+    rgba(18, 18, 18, 1) 0%,
+    rgba(12, 12, 12, 1) 100%
+  );
+}
+.gradient-border {
+  padding: 1px;
+  border-radius: 16px;
+  background: linear-gradient(90deg,  #ffffff 100%);
+}
+
+.stat-card {
+  background-color: #0d0d0d !important;
+  border-radius: 15px;
+  transition: none;
+}
+
+.stat-card:hover {
+  background-color: #0d0d0d !important;
+}
+.inter {
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+ 
+}
